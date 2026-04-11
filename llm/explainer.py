@@ -1,17 +1,20 @@
-import requests
+from groq import Groq
+import os
+from dotenv import load_dotenv
 
+load_dotenv()
+
+client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 def explain_anomaly(anomaly):
-    response = requests.post(
-        "http://localhost:11434/api/generate",
-        json={
-            "model": "mistral",
-            "prompt": f"You are a data engineer assistant. Explain this anomaly in a data pipeline and suggest a possible cause: {anomaly}",
-            "stream": False
-        }
+    response = client.chat.completions.create(
+        model="llama-3.3-70b-versatile",
+        messages=[
+            {"role": "user", "content": f"You are a helpful data engineer assistant. Explain this data pipeline anomaly in simple, conversational language — no bullet points, no markdown, no code examples. Just 2-3 clear sentences explaining what happened and what might have caused it: {anomaly}"}
+        ]
     )
 
-    return response.json()["response"]
+    return response.choices[0].message.content
 
 if __name__ == "__main__":
     test_anomaly = {
