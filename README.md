@@ -22,7 +22,7 @@ LLM-powered data pipeline monitoring system with real-time anomaly detection and
 ![Groq](https://img.shields.io/badge/Groq-F55036?style=for-the-badge&logo=groq&logoColor=white)
 ![Meta](https://img.shields.io/badge/Llama_3.3-0467DF?style=for-the-badge&logo=meta&logoColor=white)
 
-## 🏗️ Architecture
+##  Architecture
 Raw Data → Kafka → Airflow Pipeline → PostgreSQL
 ↓
 Anomaly Detector
@@ -39,7 +39,7 @@ FastAPI Dashboard
 4. **LLM Explanation** — detected anomalies are sent to Llama 3.3 via Groq which explains them in plain English and suggests possible causes
 5. **Dashboard** — FastAPI serves everything via a REST API you can query from any browser
 
-## 🚀 How To Run
+##  How To Run
 
 ### Prerequisites
 - Docker Desktop
