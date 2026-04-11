@@ -4,7 +4,17 @@ from pipelines.sales_pipeline import get_engine
 
 def detect_anomalies():
     engine = get_engine()
+    
+    # check if table exists first
+    if not sa.inspect(engine).has_table("sales"):
+        print("Sales table does not exist yet, skipping anomaly detection.")
+        return []
+    
     df = pd.read_sql("SELECT * FROM sales", engine)
+    
+    if df.empty:
+        print("No data in sales table yet.")
+        return []
     
     anomalies = []
 

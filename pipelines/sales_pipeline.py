@@ -1,10 +1,12 @@
 import pandas as pd
+import os
 import sqlalchemy as sa
 from datetime import datetime, timedelta
 import random
 
 def get_engine():
-    return sa.create_engine("postgresql://admin:admin123@localhost:5432/pipeline_db")
+        host = os.getenv("DB_HOST", "localhost")
+        return sa.create_engine(f"postgresql://admin:admin123@{host}:5432/pipeline_db")
 
 def generate_sales_data(n_rows=100):
     products = ["Laptop", "Phone", "Tablet", "Monitor", "Keyboard"]
