@@ -1,6 +1,10 @@
 # Pipeline Monitor 
 LLM-powered data pipeline monitoring system with real-time anomaly detection and natural language explanations.
 
+## Screenshots
+
+![Dashboard](screenshots/dashboard.png)
+
 ## Tech Stack
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
