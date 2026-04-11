@@ -23,15 +23,16 @@ LLM-powered data pipeline monitoring system with real-time anomaly detection and
 ![Meta](https://img.shields.io/badge/Llama_3.3-0467DF?style=for-the-badge&logo=meta&logoColor=white)
 
 ##  Architecture
+```
 Raw Data → Kafka → Airflow Pipeline → PostgreSQL
-↓
-Anomaly Detector
-↓
-Llama 3.3 via Groq
-↓
-FastAPI Dashboard
+                                          ↓
+                                  Anomaly Detector
+                                          ↓
+                                    Mistral LLM
+                                          ↓
+                                  FastAPI Dashboard
 
-## ⚙️ How It Works
+##  How It Works
 
 1. **Data Ingestion** — raw sales data is sent to Kafka as a stream
 2. **Pipeline** — Airflow picks up the data, cleans and transforms it, then stores it in PostgreSQL
