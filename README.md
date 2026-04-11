@@ -31,7 +31,7 @@ Raw Data → Kafka → Airflow Pipeline → PostgreSQL
                                     Mistral LLM
                                           ↓
                                   FastAPI Dashboard
-
+```
 ##  How It Works
 
 1. **Data Ingestion** — raw sales data is sent to Kafka as a stream
