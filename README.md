@@ -3,7 +3,11 @@ LLM-powered data pipeline monitoring system with real-time anomaly detection and
 
 ## Screenshots
 
+### Dashboard
 ![Dashboard](screenshots/dashboard.png)
+
+### Airflow Dashboard
+![Airflow](screenshots/airflow.png)
 
 ## Tech Stack
 
